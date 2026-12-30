@@ -36,7 +36,8 @@ deno task build          # Production build into builds/
 ## Standards & Requirements
 
 Every pull request must meet these checks (enforced by CI in
-[`.github/workflows/deno.yml`](.github/workflows/deno.yml)):
+[`.github/workflows/deno.yml`](.github/workflows/deno.yml) and
+[`.tangled/workflows/deno.yml`](.tangled/workflows/deno.yml)):
 
 1. **Stable APIs only:** Use only stable `@minecraft/server` APIs—no
    experimental toggles.

@@ -1,0 +1,27 @@
+when:
+  - event: ["push", "pull_request"]
+    branch: ["main"]
+  - event: ["push"]
+    tag: ["v*"]
+
+engine: nixery
+
+dependencies:
+  nixpkgs:
+    - deno
+
+steps:
+  - name: Verify formatting
+    command: deno fmt --check
+
+  - name: Run linter
+    command: deno lint
+
+  - name: Run tests
+    command: deno test -A
+
+  - name: Install Dash and build
+    command: |
+      deno install --global -A --reload -f -n dash_compiler https://raw.githubusercontent.com/bridge-core/deno-dash-compiler/main/mod.ts
+      export PATH="$HOME/.deno/bin:$PATH"
+      dash_compiler build
