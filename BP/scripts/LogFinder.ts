@@ -48,7 +48,7 @@ export default class LogFinder {
         const neighborPos: Vector3 = {
           x: pos.x + offset.x,
           y: pos.y + offset.y,
-          z: pos.z + offset.z
+          z: pos.z + offset.z,
         };
         const key = Vector3Utils.toKey(neighborPos);
         if (this.visitedKeys.has(key)) continue;

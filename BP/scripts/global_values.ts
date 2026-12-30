@@ -58,7 +58,7 @@ export const log_types: Set<string> = new Set([
   "minecraft:stripped_pale_oak_wood",
   "minecraft:stripped_poplar_wood",
   "minecraft:stripped_crimson_hyphae",
-  "minecraft:stripped_warped_hyphae"
+  "minecraft:stripped_warped_hyphae",
 ]);
 
 /**
@@ -81,15 +81,17 @@ export const leaf_types: Set<string> = new Set([
   "minecraft:orange_poplar_leaves",
   "minecraft:red_poplar_leaves",
   "minecraft:azalea_leaves",
-  "minecraft:azalea_leaves_flowered"
+  "minecraft:azalea_leaves_flowered",
 ]);
 
 /**
  * Regex patterns for future vanilla updates and custom add-on tree blocks.
  * Excludes bamboo (which does not support leaves) and crafted wood derivatives.
  */
-const LOG_ID_PATTERN = /(?:^|:)(?:stripped_)?[a-z0-9_]+_(?:log|wood|stem|hyphae)$/;
-const CRAFTED_WOOD_EXCLUSION = /_(?:planks|slab|double_slab|stairs|fence|fence_gate|door|trapdoor|sign|hanging_sign|button|pressure_plate|shelf)$/;
+const LOG_ID_PATTERN =
+  /(?:^|:)(?:stripped_)?[a-z0-9_]+_(?:log|wood|stem|hyphae)$/;
+const CRAFTED_WOOD_EXCLUSION =
+  /_(?:planks|slab|double_slab|stairs|fence|fence_gate|door|trapdoor|sign|hanging_sign|button|pressure_plate|shelf)$/;
 const LEAF_ID_PATTERN = /(?:^|:)[a-z0-9_]*leaves[a-z0-9_]*$/;
 
 let dynamicDiscoveryComplete = false;
@@ -121,7 +123,10 @@ export function discoverDynamicTreeBlocks(): void {
   }
 }
 
-function isLikelyLeafIdOrPermutation(typeId: string, perm?: BlockPermutation): boolean {
+function isLikelyLeafIdOrPermutation(
+  typeId: string,
+  perm?: BlockPermutation,
+): boolean {
   if (typeId.includes("leaf_litter")) return false;
   if (LEAF_ID_PATTERN.test(typeId)) return true;
   try {
@@ -137,8 +142,13 @@ function isLikelyLeafIdOrPermutation(typeId: string, perm?: BlockPermutation): b
   return false;
 }
 
-function isLikelyLogIdOrPermutation(typeId: string, perm?: BlockPermutation): boolean {
-  if (typeId.includes("bamboo") || CRAFTED_WOOD_EXCLUSION.test(typeId)) return false;
+function isLikelyLogIdOrPermutation(
+  typeId: string,
+  perm?: BlockPermutation,
+): boolean {
+  if (typeId.includes("bamboo") || CRAFTED_WOOD_EXCLUSION.test(typeId)) {
+    return false;
+  }
   if (LOG_ID_PATTERN.test(typeId)) return true;
   try {
     const p = perm ?? BlockPermutation.resolve(typeId);

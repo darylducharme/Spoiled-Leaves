@@ -14,11 +14,11 @@ export interface Vector3 {
  */
 export const CARDINAL_OFFSETS: readonly Readonly<Vector3>[] = [
   { x: 0, y: 0, z: -1 }, // North
-  { x: 0, y: 0, z: 1 },  // South
-  { x: 1, y: 0, z: 0 },  // East
+  { x: 0, y: 0, z: 1 }, // South
+  { x: 1, y: 0, z: 0 }, // East
   { x: -1, y: 0, z: 0 }, // West
-  { x: 0, y: 1, z: 0 },  // Up
-  { x: 0, y: -1, z: 0 }  // Down
+  { x: 0, y: 1, z: 0 }, // Up
+  { x: 0, y: -1, z: 0 }, // Down
 ];
 
 /**

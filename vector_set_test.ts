@@ -1,5 +1,8 @@
 import { assertEquals } from "@std/assert";
-import VectorSet, { CARDINAL_OFFSETS, Vector3Utils } from "./BP/scripts/VectorSet.ts";
+import VectorSet, {
+  CARDINAL_OFFSETS,
+  Vector3Utils,
+} from "./BP/scripts/VectorSet.ts";
 
 Deno.test("Vector3Utils - key serialization, addition, equality, and Manhattan distance", () => {
   const a = { x: 10, y: 64, z: -5 };
@@ -8,7 +11,11 @@ Deno.test("Vector3Utils - key serialization, addition, equality, and Manhattan d
   assertEquals(Vector3Utils.toKey(a), "10,64,-5");
   assertEquals(Vector3Utils.equals(a, { x: 10, y: 64, z: -5 }), true);
   assertEquals(Vector3Utils.equals(a, b), false);
-  assertEquals(Vector3Utils.add(a, { x: -2, y: 1, z: 5 }), { x: 8, y: 65, z: 0 });
+  assertEquals(Vector3Utils.add(a, { x: -2, y: 1, z: 5 }), {
+    x: 8,
+    y: 65,
+    z: 0,
+  });
   assertEquals(Vector3Utils.manhattanDistance(a, b), 2 + 1 + 3);
   assertEquals(CARDINAL_OFFSETS.length, 6);
 });

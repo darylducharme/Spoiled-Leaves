@@ -1,51 +1,51 @@
 {
-	"format_version": 2,
-	"metadata": {
-		"authors": [
-			"SpoilerDiacre"
-		]
-	},
-	"header": {
-		"name": "pack.name",
-		"description": "pack.description",
-		"min_engine_version": [
-			1,
-			26,
-			0
-		],
-		"uuid": "a9a7a22b-0501-4287-ad51-2cf226f6fa08",
-		"version": [
-			1,
-			0,
-			0
-		]
-	},
-	"modules": [
-		{
-			"type": "data",
-			"uuid": "19c3142b-60b6-404e-b124-453327284c09",
-			"version": [
-				1,
-				0,
-				0
-			]
-		},
-		{
-			"type": "script",
-			"language": "javascript",
-			"uuid": "67f9f43c-646b-4377-9f0e-897ea44dee01",
-			"entry": "scripts/main.js",
-			"version": [
-				1,
-				0,
-				0
-			]
-		}
-	],
-	"dependencies": [
-		{
-			"module_name": "@minecraft/server",
-			"version": "2.10.0"
-		}
-	]
+  "format_version": 2,
+  "metadata": {
+    "authors": [
+      "SpoilerDiacre"
+    ]
+  },
+  "header": {
+    "name": "pack.name",
+    "description": "pack.description",
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ],
+    "uuid": "a9a7a22b-0501-4287-ad51-2cf226f6fa08",
+    "version": [
+      1,
+      0,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "19c3142b-60b6-404e-b124-453327284c09",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "67f9f43c-646b-4377-9f0e-897ea44dee01",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    }
+  ]
 }

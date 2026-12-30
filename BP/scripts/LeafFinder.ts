@@ -20,7 +20,7 @@ export default class LeafFinder {
   findConnectedLeaves(
     dimension: Dimension,
     origin: Vector3,
-    maxRadius: number = decay_radius
+    maxRadius: number = decay_radius,
   ): VectorSet {
     const leafLocs = new VectorSet();
     const visited = new Set<string>([Vector3Utils.toKey(origin)]);
@@ -37,7 +37,7 @@ export default class LeafFinder {
         const neighborPos: Vector3 = {
           x: pos.x + offset.x,
           y: pos.y + offset.y,
-          z: pos.z + offset.z
+          z: pos.z + offset.z,
         };
         const key = Vector3Utils.toKey(neighborPos);
         if (visited.has(key)) continue;

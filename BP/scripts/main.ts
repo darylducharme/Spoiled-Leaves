@@ -1,10 +1,10 @@
 import {
-  system,
-  world,
   Block,
+  BlockExplodeAfterEvent,
   Dimension,
   PlayerBreakBlockAfterEvent,
-  BlockExplodeAfterEvent
+  system,
+  world,
 } from "@minecraft/server";
 import LeafFinder from "./LeafFinder";
 import LogFinder from "./LogFinder";
@@ -16,7 +16,7 @@ import {
   isPermutationLog,
   leaf_loop_limit,
   leaf_loop_max_tick_delay,
-  leaf_loop_min_tick_delay
+  leaf_loop_min_tick_delay,
 } from "./global_values";
 import VectorSet, { Vector3 } from "./VectorSet";
 
@@ -41,7 +41,11 @@ function getDimensionLocs(dimension: Dimension): VectorSet {
  * Enqueues connected breakable leaves within `radius` of `origin`
  * and ensures the dimension's decay loop is scheduled.
  */
-function enqueueLeavesAround(dimension: Dimension, origin: Vector3, radius: number): void {
+function enqueueLeavesAround(
+  dimension: Dimension,
+  origin: Vector3,
+  radius: number,
+): void {
   const dimensionLocs = getDimensionLocs(dimension);
   const found = leafFinder.findConnectedLeaves(dimension, origin, radius);
   dimensionLocs.mergeWith(found);
@@ -54,14 +58,17 @@ function enqueueLeavesAround(dimension: Dimension, origin: Vector3, radius: numb
  */
 function scheduleLeafLoop(dimension: Dimension): void {
   const dimensionLocs = getDimensionLocs(dimension);
-  if (dimensionLocs.getSize() === 0 || activeDimensionTimers.has(dimension.id)) {
+  if (
+    dimensionLocs.getSize() === 0 || activeDimensionTimers.has(dimension.id)
+  ) {
     return;
   }
 
   activeDimensionTimers.add(dimension.id);
-  const delay =
-    leaf_loop_min_tick_delay +
-    Math.floor(Math.random() * (leaf_loop_max_tick_delay - leaf_loop_min_tick_delay + 1));
+  const delay = leaf_loop_min_tick_delay +
+    Math.floor(
+      Math.random() * (leaf_loop_max_tick_delay - leaf_loop_min_tick_delay + 1),
+    );
 
   system.runTimeout(() => {
     activeDimensionTimers.delete(dimension.id);
@@ -78,7 +85,10 @@ function leafLoop(dimension: Dimension): void {
   const maxChecksPerTick = leaf_loop_limit * 3;
   const dimensionLocs = getDimensionLocs(dimension);
 
-  while (dimensionLocs.getSize() > 0 && decayedCount < leaf_loop_limit && checkedCount < maxChecksPerTick) {
+  while (
+    dimensionLocs.getSize() > 0 && decayedCount < leaf_loop_limit &&
+    checkedCount < maxChecksPerTick
+  ) {
     checkedCount++;
     const blockLoc: Vector3 = dimensionLocs.removeOne();
 
@@ -120,7 +130,9 @@ function leafLoop(dimension: Dimension): void {
 function decayLeaf(block: Block): boolean {
   if (!isBreakableLeaf(block)) return false;
   const { dimension, location } = block;
-  dimension.runCommand(`setblock ${location.x} ${location.y} ${location.z} air destroy`);
+  dimension.runCommand(
+    `setblock ${location.x} ${location.y} ${location.z} air destroy`,
+  );
   // Only immediate 6 neighbors (radius = 1) could have lost a path directly through this leaf
   enqueueLeavesAround(dimension, location, 1);
   return true;
@@ -132,15 +144,17 @@ world.afterEvents.worldLoad.subscribe(() => {
 });
 
 // 2. When a player breaks a log or leaf (afterEvents ensures the broken block is already air!)
-world.afterEvents.playerBreakBlock.subscribe((event: PlayerBreakBlockAfterEvent) => {
-  discoverDynamicTreeBlocks();
-  const brokenPerm = event.brokenBlockPermutation;
-  if (isPermutationLog(brokenPerm)) {
-    enqueueLeavesAround(event.dimension, event.block.location, decay_radius);
-  } else if (isPermutationLeaf(brokenPerm)) {
-    enqueueLeavesAround(event.dimension, event.block.location, 1);
-  }
-});
+world.afterEvents.playerBreakBlock.subscribe(
+  (event: PlayerBreakBlockAfterEvent) => {
+    discoverDynamicTreeBlocks();
+    const brokenPerm = event.brokenBlockPermutation;
+    if (isPermutationLog(brokenPerm)) {
+      enqueueLeavesAround(event.dimension, event.block.location, decay_radius);
+    } else if (isPermutationLeaf(brokenPerm)) {
+      enqueueLeavesAround(event.dimension, event.block.location, 1);
+    }
+  },
+);
 
 // 3. Also trigger fast leaf decay when explosions (Creepers, TNT, Ghasts) destroy tree trunks
 world.afterEvents.blockExplode.subscribe((event: BlockExplodeAfterEvent) => {
