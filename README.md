@@ -13,4 +13,6 @@ Just install the add-on and add to a world. Uses only stable `@minecraft/server`
 - **Future-Proof & Custom Add-On Compatible:** Includes all vanilla logs, woods, stems, hyphae, stripped variants, and leaves through `1.26.70` (including Pale Oak and Poplar), plus runtime auto-discovery via `BlockTypes.getAll()` on `worldLoad` to automatically support future Minecraft updates and third-party custom tree add-ons.
 - **Zero Tick Spikes:** Processes leaf decay in bounded batches per tick with a single guarded timer per dimension.
 
-Read [the story of this add-on's creation](https://fabricatedtechnobabble.com/blog/2024/2/10/fast-leaf-decay-for-minecraft-bedrock-edition) on my blog.
+Read [the story of this add-on's creation](https://fabricatedtechnobabble.com/a/3mjqmfv3jse23-fast-leaf-decay-for-minecraft-bedrock-edition) on my blog.
+
+Interested in contributing? See [CONTRIBUTING.md](CONTRIBUTING.md).
